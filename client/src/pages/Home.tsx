@@ -206,7 +206,7 @@ export default function Home() {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-8">
-            {["외국계 채용 프로세스 5단계", "면접 빈출 질문 + 답변법", "영어 면접 실시간 통역", "기본 기능 무료"].map((tag) => (
+            {["외국계 채용 프로세스 5단계", "면접 빈출 질문 + 답변법", "영어 면접 실시간 통역", "AI Reply 회신 초안 생성", "기본 기능 무료"].map((tag) => (
               <span key={tag} className="px-3 py-1.5 rounded-full bg-navy-light text-navy text-xs font-medium">
                 {tag}
               </span>
@@ -501,11 +501,39 @@ export default function Home() {
                 <li>• 채용 담당자 이메일 → 한국어로 작성 후 변환</li>
               </ul>
             </div>
-            <div className="flex items-center gap-2 text-xs mt-3">
+            {/* AI Reply 강조 */}
+            <div className="mt-4 bg-amber-light/40 border border-amber/20 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-4 h-4 text-amber" />
+                <p className="text-xs font-bold text-foreground">✨ AI Reply — 영어 이메일 받았을 때 회신 초안 자동 생성 (Pro)</p>
+              </div>
+              <p className="text-xs text-muted-foreground mb-2">
+                채용 담당자에게 영어 이메일이 왔는데 어떻게 답장해야 할지 막막하다면?
+                Immersive Translate의 <strong className="text-foreground">AI Reply</strong> 기능으로
+                <strong className="text-foreground"> 페이지를 떠나지 않고</strong> 바로 한국어로 내용을 파악하고, 영어 회신 초안까지 자동으로 생성할 수 있어요.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                <div className="bg-white/70 rounded-lg p-2.5 text-center">
+                  <p className="font-semibold text-foreground">① 영어 이메일 수신</p>
+                  <p className="text-muted-foreground mt-0.5">Gmail/Outlook 등 어디서든</p>
+                </div>
+                <div className="bg-white/70 rounded-lg p-2.5 text-center">
+                  <p className="font-semibold text-foreground">② 클릭 한 번으로 번역</p>
+                  <p className="text-muted-foreground mt-0.5">페이지 이동 없이 즉시 한국어로</p>
+                </div>
+                <div className="bg-white/70 rounded-lg p-2.5 text-center">
+                  <p className="font-semibold text-foreground">③ 회신 초안 자동 생성</p>
+                  <p className="text-muted-foreground mt-0.5">AI가 영어 답장 초안 작성</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs mt-3">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 font-medium text-navy">
                 <Languages className="w-3 h-3" /> 입력 번역: 무료
               </span>
-              <span className="text-muted-foreground">Pro에서는 DeepL, GPT-4 등 고급 AI 엔진 사용 가능</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 font-medium text-amber">
+                <Sparkles className="w-3 h-3" /> AI Reply (회신 초안 생성): Pro
+              </span>
             </div>
           </ToolBridge>
         </section>
@@ -951,6 +979,39 @@ export default function Home() {
                 <p className="text-[10px] text-muted-foreground">사내 문서/위키 번역</p>
               </div>
             </div>
+            {/* AI Reply 단독 강조 */}
+            <div className="mt-4 bg-amber-light/40 border border-amber/20 rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-4 h-4 text-amber" />
+                <p className="text-xs font-bold text-foreground">✨ AI Reply — 이메일만이 아니라, 모든 채팅에서 사용 가능 (Pro)</p>
+              </div>
+              <p className="text-xs text-muted-foreground mb-3">
+                Immersive Translate의 <strong className="text-foreground">AI Reply</strong>는 Gmail, Outlook은 물론
+                <strong className="text-foreground"> Slack, Teams, 웨일 등 모든 채팅 소프트웨어</strong>에서도 작동해요.
+                페이지를 떠나지 않고 클릭 한 번으로 영어 메시지를 한국어로 파악하고,
+                AI가 자동으로 <strong className="text-foreground">영어 회신 초안까지 작성</strong>해줘요.
+              </p>
+              <div className="grid grid-cols-2 gap-2 text-[11px]">
+                <div className="bg-white/70 rounded-lg p-2.5">
+                  <p className="font-semibold text-foreground mb-1">활용 예시</p>
+                  <ul className="space-y-1 text-muted-foreground">
+                    <li>• 외국인 팀원의 Slack 메시지 수신</li>
+                    <li>• 영어 회의 후 평가 이메일</li>
+                    <li>• 헤드헌터의 LinkedIn 메시지</li>
+                    <li>• 글로벌 팀 업무 코멘트</li>
+                  </ul>
+                </div>
+                <div className="bg-white/70 rounded-lg p-2.5">
+                  <p className="font-semibold text-foreground mb-1">장점</p>
+                  <ul className="space-y-1 text-muted-foreground">
+                    <li>• 페이지 이동 없이 즉시 번역</li>
+                    <li>• 어떤 사이트/앱에서든 작동</li>
+                    <li>• AI가 문맥에 맞는 답장 생성</li>
+                    <li>• 영어 스트레스 제로</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </ToolBridge>
         </section>
 
@@ -977,6 +1038,7 @@ export default function Home() {
                   { feature: "기본 회의 자막 번역", free: true, pro: true },
                   { feature: "입력 번역 (삼연 스페이스)", free: true, pro: true },
                   { feature: "기본 PDF 번역", free: true, pro: true },
+                  { feature: "AI Reply (회신 초안 자동 생성)", free: false, pro: true },
                   { feature: "AI 자막 (자연스러운 번역)", free: false, pro: true },
                   { feature: "BabelDOC (고급 PDF 번역)", free: false, pro: true },
                   { feature: "DeepL / GPT-4 / Claude 엔진", free: false, pro: true },
