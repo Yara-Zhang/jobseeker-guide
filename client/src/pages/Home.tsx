@@ -49,10 +49,10 @@ function useScrollDepthTracker() {
 // ── Asset URLs ──
 const HERO_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/jobseeker-hero-banner-nBMnCTWuE25vvpiENErZKR.webp";
 const CTA_BG_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/jobseeker-cta-gradient-2B5ouKEDbL7h7M7BWTBYhv.webp";
-const GLASSDOOR_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/glassdoor-translate-mockup-nRuXhRsbwnzkatUz3aMsfD.webp";
-const YOUTUBE_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/youtube-dual-subtitle-mockup-WWyq9Er8V4bFckox8LUpvh.webp";
-const ZOOM_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/zoom-meeting-translate-mockup-h8ZAjvB6yUADf2UdCgpWzS.webp";
-const RESUME_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663402005199/VFNaN8wuaSe5mrA7yxWtac/resume-input-translate-mockup-8TC4JbrgiujZRHMxqRpCZH.webp";
+const GLASSDOOR_IMG = "/manus-storage/linkedin-screenshot_ac6f093a.webp";
+const YOUTUBE_IMG = "/manus-storage/youtube-subtitle_b743e3cb.png";
+const ZOOM_IMG = "/manus-storage/meeting-translate_f283a681.gif";
+const RESUME_IMG = "/manus-storage/input-translate_b76fe32b.gif";
 
 // ── Scroll fade-in hook ──
 function useFadeIn() {
@@ -267,13 +267,21 @@ export default function Home() {
 
           <div className="space-y-2.5">
             {[
-              { step: "1", title: "기업 리서치", desc: "채용 프로세스 이해 + JD 분석법", icon: <Search className="w-4 h-4" /> },
-              { step: "2", title: "서류 준비", desc: "영문 이력서 작성법 + Action Verb", icon: <PenTool className="w-4 h-4" /> },
-              { step: "3", title: "면접 준비", desc: "빈출 질문 TOP 7 + STAR 기법", icon: <Target className="w-4 h-4" /> },
-              { step: "4", title: "영어 면접 실전 ⭐", desc: "화상 면접 세팅 + 실시간 통역", icon: <Mic className="w-4 h-4" />, accent: true },
-              { step: "5", title: "입사 후 적응", desc: "업무 영어 필수 표현 + 회의 생존법", icon: <Building2 className="w-4 h-4" /> },
+              { step: "1", title: "기업 리서치", desc: "채용 프로세스 이해 + JD 분석법", icon: <Search className="w-4 h-4" />, anchor: "step-1" },
+              { step: "2", title: "서류 준비", desc: "영문 이력서 작성법 + Action Verb", icon: <PenTool className="w-4 h-4" />, anchor: "step-2" },
+              { step: "3", title: "면접 준비", desc: "빈출 질문 TOP 7 + STAR 기법", icon: <Target className="w-4 h-4" />, anchor: "step-3" },
+              { step: "4", title: "영어 면접 실전 ⭐", desc: "화상 면접 세팅 + 실시간 통역", icon: <Mic className="w-4 h-4" />, accent: true, anchor: "step-4" },
+              { step: "5", title: "입사 후 적응", desc: "업무 영어 필수 표현 + 회의 생존법", icon: <Building2 className="w-4 h-4" />, anchor: "step-5" },
             ].map((item) => (
-              <div key={item.step} className={`flex items-center gap-4 rounded-xl p-4 border transition-colors ${item.accent ? "bg-navy-light/40 border-navy/30" : "bg-white/80 border-border hover:bg-navy-light/20"}`}>
+              <button
+                key={item.step}
+                onClick={() => {
+                  const el = document.getElementById(item.anchor);
+                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  trackEvent("nav_step_click", { step: item.step });
+                }}
+                className={`w-full flex items-center gap-4 rounded-xl p-4 border transition-colors text-left cursor-pointer ${item.accent ? "bg-navy-light/40 border-navy/30 hover:bg-navy-light/60" : "bg-white/80 border-border hover:bg-navy-light/20"}`}
+              >
                 <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-white text-sm font-bold shrink-0 ${item.accent ? "bg-gradient-to-br from-navy to-amber" : "bg-navy/80"}`}>
                   {item.step}
                 </span>
@@ -285,7 +293,7 @@ export default function Home() {
                   <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
                 </div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -324,7 +332,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════
             STEP 1: 기업 리서치
         ══════════════════════════════════════════════ */}
-        <section ref={s2.ref} className={`${s2.className} mt-20`}>
+        <section id="step-1" ref={s2.ref} className={`${s2.className} mt-20`}>
           <StepHeader step="1" title="기업 리서치 — 외국계 기업 제대로 알기" subtitle="지원 전에 반드시 알아야 할 것들" />
 
           {/* 干货: 외국계 vs 한국계 */}
@@ -407,7 +415,7 @@ export default function Home() {
               <strong className="text-foreground"> Immersive Translate</strong>를 설치하면 영어 사이트를 <strong className="text-foreground">한영 대조</strong>로 바로 읽을 수 있어요.
               원문과 번역을 동시에 보니까, 전문 용어도 놓치지 않아요.
             </p>
-            <Screenshot src={GLASSDOOR_IMG} alt="Glassdoor 한영 대조 번역 화면" caption="Glassdoor 리뷰를 한영 대조로 읽는 모습 (클릭하면 확대)" />
+            <Screenshot src={GLASSDOOR_IMG} alt="LinkedIn 직무 공고 한영 대조 번역" caption="LinkedIn JD를 한영 대조로 읽는 모습 — 영어 원문과 한국어 번역을 동시에 (클릭하면 확대)" />
             <div className="flex flex-wrap items-center gap-3 mt-3">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 text-xs font-medium text-navy">
                 <Globe className="w-3 h-3" /> 웹페이지 번역: 무료
@@ -422,7 +430,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════
             STEP 2: 서류 준비
         ══════════════════════════════════════════════ */}
-        <section ref={s3.ref} className={`${s3.className} mt-20`}>
+        <section id="step-2" ref={s3.ref} className={`${s3.className} mt-20`}>
           <StepHeader step="2" title="서류 준비 — 외국계가 원하는 이력서" subtitle="한국식 이력서와는 완전히 달라요" />
 
           {/* 干货: Resume vs 이력서 */}
@@ -492,7 +500,7 @@ export default function Home() {
               Immersive Translate의 <strong className="text-foreground">입력 번역</strong> 기능을 사용하세요.
               아무 입력창에서 한국어로 작성 → <code className="px-1.5 py-0.5 bg-white rounded text-navy font-mono text-[11px]">스페이스 3번</code> → 영어로 자동 변환돼요.
             </p>
-            <Screenshot src={RESUME_IMG} alt="입력 번역으로 이력서 작성" caption="한국어로 작성하면 영어로 자동 변환 (클릭하면 확대)" />
+            <Screenshot src={RESUME_IMG} alt="입력 번역 실제 동작 화면" caption="한국어로 작성 → 스페이스 3번 → 영어로 자동 변환 (클릭하면 확대)" />
             <div className="bg-white/60 rounded-lg p-3 mt-3 text-xs">
               <p className="font-semibold text-foreground mb-1">💡 이렇게 활용하세요</p>
               <ul className="space-y-1">
@@ -526,6 +534,7 @@ export default function Home() {
                   <p className="text-muted-foreground mt-0.5">AI가 영어 답장 초안 작성</p>
                 </div>
               </div>
+              <Screenshot src="/manus-storage/ai-reply-screenshot_8aa86133.png" alt="AI Reply 실제 동작 화면" caption="AI Reply가 영어 이메일을 한국어로 번역하고 영어 회신 초안을 자동 생성하는 모습 (클릭하면 확대)" />
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs mt-3">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 font-medium text-navy">
@@ -541,7 +550,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════
             STEP 3: 면접 준비
         ══════════════════════════════════════════════ */}
-        <section ref={s4.ref} className={`${s4.className} mt-20`}>
+        <section id="step-3" ref={s4.ref} className={`${s4.className} mt-20`}>
           <StepHeader step="3" title="면접 준비 — 빈출 질문 + 답변 전략" subtitle="외국계 면접, 이것만 준비하면 반은 성공" />
 
           {/* 干货: 빈출 질문 TOP 7 */}
@@ -551,17 +560,17 @@ export default function Home() {
                 {
                   q: "Tell me about yourself",
                   ko: "자기소개를 해주세요",
-                  tip: "최종 학력 → 최근 경력 → 핵심 성과 → 지원 동기 순서로, 2분 이내로 정리하세요. 지원 직무와 관련된 경험을 중심으로!",
+                  tip: "최종 학력 → 최근 경력 → 핵심 성과 → 지원 동기 순으로, 2분 이내로 정리하세요. 지원 직무와 관련된 경험을 중심으로!",
                 },
                 {
                   q: "Why do you want to work for us?",
                   ko: "왜 우리 회사에 지원했나요?",
-                  tip: "회사의 제품/서비스/가치관을 구체적으로 언급하세요. '대기업이니까' 같은 답변은 NG. Glassdoor/회사 홈페이지 조사 필수!",
+                  tip: "회사의 제품·서비스·가치관을 구체적으로 언급하세요. '대기업이니까'처럼 막연한 답변은 피하세요. Glassdoor·회사 홈페이지 사전 조사는 필수!",
                 },
                 {
                   q: "What are your strengths / weaknesses?",
                   ko: "강점과 약점은?",
-                  tip: "강점: JD에서 요구하는 역량과 연결. 약점: 극복 노력을 함께 설명 (예: '영어 프레젠테이션이 부족했지만, 매주 영어 발표 연습을 하고 있습니다')",
+                  tip: "강점: JD에서 요구하는 역량과 연결해서 말하세요. 약점: 극복하려는 노력을 함께 설명하세요. (예: '영어 발표가 약했지만, 매주 스터디에 참여하며 꾸준히 개선하고 있습니다')",
                 },
                 {
                   q: "Why should we hire you?",
@@ -576,12 +585,12 @@ export default function Home() {
                 {
                   q: "Where do you see yourself in 5 years?",
                   ko: "5년 후 계획은?",
-                  tip: "지원 직무와 연결된 현실적인 성장 계획을 말하세요. '대표가 되고 싶다' 같은 비현실적 답변은 피하세요.",
+                  tip: "지원 직무와 연결된 현실적인 성장 계획을 말하세요. '언젠가 대표가 되고 싶다'처럼 막연한 답변보다는 구체적인 커리어 방향을 제시하세요.",
                 },
                 {
                   q: "Do you have any questions?",
                   ko: "질문 있으신가요?",
-                  tip: "반드시 2~3개 준비하세요! '팀의 현재 가장 큰 과제는?', '이 포지션에서 성공하려면 가장 중요한 역량은?' 같은 질문이 좋아요.",
+                  tip: "반드시 2~3개 미리 준비하세요. '팀이 현재 가장 집중하고 있는 과제는 무엇인가요?', '이 포지션에서 성공하기 위해 가장 중요한 역량은 무엇이라고 생각하시나요?' 같은 질문이 좋아요.",
                 },
               ].map((item, i) => (
                 <div key={i} className="bg-navy-light/15 rounded-lg p-4">
@@ -671,7 +680,7 @@ export default function Home() {
               Immersive Translate로 <strong className="text-foreground">이중 자막</strong>(영어 + 한국어)을 켜면,
               내용 이해는 물론 <strong className="text-foreground">영어 면접 표현까지 같이 공부</strong>할 수 있어요.
             </p>
-            <Screenshot src={YOUTUBE_IMG} alt="YouTube 이중 자막" caption="영어 면접 팁 영상을 이중 자막으로 학습 (클릭하면 확대)" />
+              <Screenshot src={YOUTUBE_IMG} alt="YouTube 영어 영상 한영 이중 자막" caption="영어 면접 팁 영상을 한영 이중 자막으로 학습 (클릭하면 확대)" />
             <div className="bg-white/60 rounded-lg p-3 mt-3 text-xs">
               <p className="font-semibold text-foreground mb-1">💡 추천 검색어</p>
               <div className="flex flex-wrap gap-1.5 mt-1">
@@ -713,7 +722,7 @@ export default function Home() {
         {/* ══════════════════════════════════════════════
             STEP 4: 영어 면접 실전 ⭐ (핵심!)
         ══════════════════════════════════════════════ */}
-        <section ref={s5.ref} className={`${s5.className} mt-20`}>
+        <section id="step-4" ref={s5.ref} className={`${s5.className} mt-20`}>
           <StepHeader step="4" title="영어 면접 실전 — 화상 면접 완벽 대비" subtitle="이 가이드의 핵심! 환경 세팅부터 실시간 통역까지" accent />
 
           {/* 干货: 화상 면접 환경 세팅 */}
@@ -792,7 +801,7 @@ export default function Home() {
               Zoom/Teams/Meet에서 면접관의 영어가 한영 이중 자막으로 표시돼요.
             </p>
 
-            <Screenshot src={ZOOM_IMG} alt="Zoom 회의 번역" caption="Zoom 면접에서 실시간 한영 이중 자막 (클릭하면 확대)" />
+            <Screenshot src={ZOOM_IMG} alt="회의 번역 실제 동작 화면" caption="회의 실시간 한영 이중 자막 실제 동작 (클릭하면 확대)" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
               <div className="bg-white/80 rounded-lg p-3">
@@ -896,7 +905,7 @@ export default function Home() {
                 <br />
                 <p>Best regards,<br />[Your Name]</p>
               </div>
-              <p className="text-xs mt-3 text-muted-foreground">💡 한국어로 먼저 작성하고 <strong className="text-foreground">삼연 스페이스</strong>로 영어 변환하면 더 빠르게 작성할 수 있어요!</p>
+              <p className="text-xs mt-3 text-muted-foreground">💡 한국어로 먼저 작성한 뒤 <strong className="text-foreground">스페이스 3번</strong>으로 영어로 변환하면 훨씬 빠르게 완성할 수 있어요!</p>
             </DryGoodsCard>
           </div>
         </section>
@@ -904,12 +913,12 @@ export default function Home() {
         {/* ══════════════════════════════════════════════
             STEP 5: 입사 후 적응
         ══════════════════════════════════════════════ */}
-        <section className="mt-20">
+        <section id="step-5" className="mt-20">
           <StepHeader step="5" title="입사 후 적응 — 외국계 생존 영어" subtitle="합격 축하! 이제 진짜 시작이에요" />
 
           {/* 干货: 업무 영어 필수 표현 */}
           <DryGoodsCard icon={<MessageSquare className="w-4 h-4 text-navy" />} title="외국계 업무 영어 필수 표현 10가지">
-            <p className="mb-3">외국계에서 매일 쓰는 표현들이에요. 이것만 알아도 회의와 이메일에서 훨씬 자연스러워져요.</p>
+            <p className="mb-3">외국계에서 매일 쓰이는 표현들이에요. 이것만 익혀 두어도 회의와 이메일에서 훨씬 자연스럽게 소통할 수 있어요.</p>
             <div className="space-y-2">
               {[
                 { en: "Let's align on this", ko: "이 부분 맞춰봐요", context: "팀 미팅에서 의견 조율할 때" },
@@ -958,9 +967,9 @@ export default function Home() {
           {/* IT 자연 연결 */}
           <ToolBridge>
             <p className="mb-3">
-              입사 초기에 영어 회의 따라가기 힘들 때, <strong className="text-foreground">회의 번역</strong>을 켜두면
-              놓치는 내용 없이 적응할 수 있어요. 영어 이메일이나 Slack 메시지도
-              <strong className="text-foreground"> 삼연 스페이스</strong>로 빠르게 작성하세요.
+              입사 초반에 영어 회의를 따라가기 어려울 때, <strong className="text-foreground">회의 번역</strong>을 켜두면
+              놓치는 내용 없이 적응할 수 있어요. 영어 이메일이나 Slack 메시지를 작성할 때도
+              <strong className="text-foreground">스페이스 3번</strong>으로 빠르게 영어로 변환하세요.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="bg-white/60 rounded-lg p-3 text-center">
